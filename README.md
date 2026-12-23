@@ -10,3 +10,8 @@ A lightweight browser quiz app made with HTML, CSS and JavaScript.
 
 ## Run
 Open `index.html` in a modern browser. No installation or API key needed.
+
+## Recent improvements
+- Choose a topic before starting a quiz.
+- Shuffle questions for a fresh practice order.
+- Save a best-score record in browser local storage.
