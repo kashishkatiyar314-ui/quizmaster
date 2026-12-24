@@ -41,7 +41,14 @@ function finish(){
 $('next-btn').addEventListener('click',()=>{if(!selected)return;if(current<activeQuestions.length-1){current++;render();}else finish();});
 $('restart-btn').addEventListener('click',()=>{current=0;score=0;review=[];$('result-card').classList.add('hidden');$('quiz-card').classList.remove('hidden');render();});
 render();
-
 function resetForSelection(){current=0;score=0;review=[];$('result-card').classList.add('hidden');$('quiz-card').classList.remove('hidden');render();}
 $('category-filter').addEventListener('change',()=>{const category=$('category-filter').value;activeQuestions=questions.filter(q=>category==='ALL'||q.category===category);resetForSelection();});
 $('shuffle-toggle').addEventListener('change',event=>{const category=$('category-filter').value;activeQuestions=questions.filter(q=>category==='ALL'||q.category===category);if(event.target.checked){for(let i=activeQuestions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[activeQuestions[i],activeQuestions[j]]=[activeQuestions[j],activeQuestions[i]];}}resetForSelection();});
+
+// Keyboard support: use 1–4 to answer and Enter to move forward.
+document.addEventListener('keydown',event=>{
+ if($('quiz-card').classList.contains('hidden'))return;
+ if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
+ if(/^[1-4]$/.test(event.key)&&!selected){choose(Number(event.key)-1);return;}
+ if(event.key==='Enter'&&selected&&!$('next-btn').disabled){$('next-btn').click();}
+});
